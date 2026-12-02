@@ -14,15 +14,9 @@ agi_blocks <- function(sp_dat, sp){
   dat_locs <- dat %>% filter(loc_type == "presence")
 
   #get species specific oxygen thresholds and max depth values
-  # original threshold values in ml/L were multiplied by 44.66 to get to mmol/m3 (CMEM DO units)
   if(sp == "alb"){
     o2_thresh = 1.5 #ml/L, threshold of dissolved oxygen concentrations ~1.5 ml/L below which only <2.5% of albacore was caught. Bertrand et al., 2002, Canadian journal of fisheries and aquatic sciences
     max_depth = 1000 #NOAA page cited max depth was 1250 m
-
-    #convert o2 thresh to mmol/m3
-    thresh_mmol_L <- respR::convert_DO(o2_thresh, "mL/L", "mmol/L", S = mean(dat_locs$S_0m, na.rm = TRUE), t = mean(dat_locs$T_0m, na.rm = TRUE), P = 1.013253)
-    o2_thresh_mmol_m3 <- thresh_mmol_L/0.001 #convert L to m^3
-
   } else if(sp == "blu"){
     o2_thresh = 3.5 #ml/L vedor et al., 2021, eLife
     max_depth = 1000 #CDFW fisheries page cites typically caught about 1000 m 
@@ -36,6 +30,10 @@ agi_blocks <- function(sp_dat, sp){
     o2_thresh = 1.47 #ml/L median concentration across all maximum depths. Abecassis et al., 2012, Marine Ecology Progress Series
     max_depth = 38 #Sepulveda et al., 2018 Fisheries Oceanography. 99% of night depths was > 37.5 m
   }
+
+  #convert o2 thresh to mmol/m3
+  thresh_mmol_L <- respR::convert_DO(o2_thresh, "mL/L", "mmol/L", S = mean(dat_locs$S_0m, na.rm = TRUE), t = mean(dat_locs$T_0m, na.rm = TRUE), P = 1.013253)
+  o2_thresh_mmol_m3 <- thresh_mmol_L/0.001 #convert L to m^3
 
   for(i in 1:nrow(dat_agi)){
 

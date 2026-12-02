@@ -47,7 +47,7 @@ depth_vect <- c(0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 150, 
 depth_vect_2d = 0
 
 var_vect = c("AGI", "o2")
-var_vect_2d = c("T", "S", "MLD", "chl", "su", "sustr", "sv", "svstr")
+var_vect_2d = c("T", "S", "MLD", "chl", "su", "sustr", "sv", "svstr", "nppv")
 
 depth_var_vect = expand.grid(depth = depth_vect, var = var_vect)
 depth_var_vect_2d = expand.grid(depth = depth_vect_2d, var = var_vect_2d)
@@ -98,7 +98,7 @@ for (i in 1:nrow(depth_var_vect_all)){
     }
 
     enviro_col_out <- getvarGLORYS_par_ssf(loc_dat = swo_day, enviro_folder = enviro_folder, depth = depth, col_name = var)
-    swo[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
+    swo_day[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
 saveRDS(swo_day, here("data/loc_enviro/SSF/swo_day_enviro.rds"))

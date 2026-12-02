@@ -20,12 +20,13 @@ depth_vect <- c(0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 150, 
 depth_vect_2d = 0
 
 var_vect = c("AGI", "o2")
-var_vect_2d = c("T", "S", "MLD", "chl", "su", "sustr", "sv", "svstr")
+var_vect_2d = c("T", "S", "MLD", "chl", "su", "sustr", "sv", "svstr", "nppv")
 
 depth_var_vect = expand.grid(depth = depth_vect, var = var_vect)
 depth_var_vect_2d = expand.grid(depth = depth_vect_2d, var = var_vect_2d)
 
 depth_var_vect_all = rbind(depth_var_vect, depth_var_vect_2d)
+depth_var_vect_all <- depth_var_vect_all %>% filter(var == "nppv") #TEMPORARY DELETE WHEN DONE WITH NPPV
 
 #parallelize
 cl <- makeCluster(5)
@@ -53,6 +54,13 @@ for (i in 1:nrow(depth_var_vect_all)){
     alb[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
+#TEMPORARY DELETE WHEN DONE WITH NPPV
+alb_temp <- readRDS(here("data/loc_enviro/RSF/alb_agi_blocks.rds")) %>% ungroup() %>% select(-c("geometry.1", "nppv_0m", "nppv_0m.1"))
+alb_nppv <- alb %>% select(nppv_0m) %>% st_drop_geometry()
+alb_new <- cbind(alb_temp, alb_nppv) %>% ungroup() 
+saveRDS(alb_new, here("data/loc_enviro/RSF/alb_agi_blocks.rds"))
+#
+
 saveRDS(alb, here("data/loc_enviro/RSF/alb_enviro.rds"))
 
 #blue
@@ -70,6 +78,13 @@ for (i in 1:nrow(depth_var_vect_all)){
     enviro_col_out <- getvarGLORYS_par(loc_dat = blu, enviro_folder = enviro_folder, depth = depth, col_name = var)
     blu[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
+
+#TEMPORARY DELETE WHEN DONE WITH NPPV
+blu_temp <- readRDS(here("data/loc_enviro/RSF/blu_agi_blocks.rds")) %>% ungroup() 
+blu_nppv <- blu %>% select(nppv_0m) %>% st_drop_geometry()
+blu_new <- cbind(blu_temp, blu_nppv) %>% ungroup() 
+saveRDS(blu_new, here("data/loc_enviro/RSF/blu_agi_blocks.rds"))
+#
 
 saveRDS(blu, here("data/loc_enviro/RSF/blu_enviro.rds"))
 
@@ -89,6 +104,13 @@ for (i in 1:nrow(depth_var_vect_all)){
     mako[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
+#TEMPORARY DELETE WHEN DONE WITH NPPV
+mako_temp <- readRDS(here("data/loc_enviro/RSF/mako_agi_blocks.rds")) %>% ungroup() 
+mako_nppv <- mako %>% select(nppv_0m) %>% st_drop_geometry()
+mako_new <- cbind(mako_temp, mako_nppv) %>% ungroup() 
+saveRDS(mako_new, here("data/loc_enviro/RSF/mako_agi_blocks.rds"))
+#
+
 saveRDS(mako, here("data/loc_enviro/RSF/mako_enviro.rds"))
 
 #swordfish
@@ -106,8 +128,15 @@ for (i in 1:nrow(depth_var_vect_all)){
     }
 
     enviro_col_out <- getvarGLORYS_par(loc_dat = swo_day, enviro_folder = enviro_folder, depth = depth, col_name = var)
-    swo[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
+    swo_day[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
+
+#TEMPORARY DELETE WHEN DONE WITH NPPV
+swo_day_temp <- readRDS(here("data/loc_enviro/RSF/swo_day_agi_blocks.rds")) %>% ungroup() 
+swo_day_nppv <- swo_day %>% select(nppv_0m) %>% st_drop_geometry()
+swo_day_new <- cbind(swo_day_temp, swo_day_nppv) %>% ungroup() 
+saveRDS(swo_day_new, here("data/loc_enviro/RSF/swo_day_agi_blocks.rds"))
+#
 
 saveRDS(swo_day, here("data/loc_enviro/RSF/swo_day_enviro.rds"))
 
@@ -128,14 +157,21 @@ for (i in 1:nrow(depth_var_vect_all)){
     swo_night[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
+#TEMPORARY DELETE WHEN DONE WITH NPPV
+swo_night_temp <- readRDS(here("data/loc_enviro/RSF/swo_night_agi_blocks.rds")) %>% ungroup() 
+swo_night_nppv <- swo_night %>% select(nppv_0m) %>% st_drop_geometry()
+swo_night_new <- cbind(swo_night_temp, swo_night_nppv) %>% ungroup() 
+saveRDS(swo_night_new, here("data/loc_enviro/RSF/swo_night_agi_blocks.rds"))
+#
+
 saveRDS(swo_night, here("data/loc_enviro/RSF/swo_night_enviro.rds"))
 
 # add bathymetry and rugosity 
-alb <- readRDS(here("data/loc_enviro/alb_enviro.rds"))
-blu <- readRDS(here("data/loc_enviro/blu_enviro.rds"))
-mako <- readRDS(here("data/loc_enviro/mako_enviro.rds"))
-swo_day <- readRDS(here("data/loc_enviro/swo_day_enviro.rds"))
-swo_night <- readRDS(here("data/loc_enviro/swo_night_enviro.rds"))
+alb <- readRDS(here("data/loc_enviro/RSF/alb_enviro.rds"))
+blu <- readRDS(here("data/loc_enviro/RSF/blu_enviro.rds"))
+mako <- readRDS(here("data/loc_enviro/RSF/mako_enviro.rds"))
+swo_day <- readRDS(here("data/loc_enviro/RSF/swo_day_enviro.rds"))
+swo_night <- readRDS(here("data/loc_enviro/RSF/swo_night_enviro.rds"))
 
 bathy <- rast(here("data/enviro/bathy/gebco_2026_n55.0_s0.0_w-170.0_e-100.0.nc")) %>% clamp(upper = 0, values = FALSE)
 # writeCDF(bathy, here("data/enviro/bathy/bathy_sub_0m.nc"))

@@ -82,7 +82,7 @@ getbathy_par <- function(loc_dat, agg_factor){
           full_rast <- terra::rast(enviro_files)
           assign(cache_name, full_rast, envir = .GlobalEnv)
           assign(mean_cache, terra::aggregate(full_rast, fact = agg_factor, fun = mean, na.rm = TRUE), envir = .GlobalEnv)
-          assign(sd_cache,   terra::aggregate(full_rast, fact = agg_factor, fun = sd,   na.rm = TRUE), envir = .GlobalEnv)
+          assign(sd_cache, terra::aggregate(full_rast, fact = agg_factor, fun = sd,   na.rm = TRUE), envir = .GlobalEnv)
         }
 
         bathy_mean <- get(mean_cache, envir = .GlobalEnv)
