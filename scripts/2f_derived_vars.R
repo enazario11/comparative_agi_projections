@@ -5,9 +5,6 @@ library(terra)
 library(sf)
 source("functions/agi_blocks.R")
 
-#TO DO: calculate EKE here as well? dedicate this script to derived variables (AGI, EKE?, BBV?)
-
-
 ### load RSF dat ####
 alb_rsf <- readRDS(here("data/loc_enviro/RSF/alb_enviro_bathy.rds"))
 blu_rsf <- readRDS(here("data/loc_enviro/RSF/blu_enviro_bathy.rds"))

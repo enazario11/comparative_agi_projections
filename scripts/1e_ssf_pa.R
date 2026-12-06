@@ -22,7 +22,7 @@ summarize_sampling_rate_many(swo_track, time_unit = "day", c("id")) %>% summaris
 #resample tracks
 #blue sharks
 blu_track_resamp <- blu_track %>% nest(data = -"id") %>% mutate(steps = map(data, function(x) 
-    x %>% track_resample(rate = days(7), tolerance = days(1)) %>% filter_min_n_burst(min_n = 3) %>% steps_by_burst()))
+    x %>% track_resample(rate = days(30), tolerance = days(1)) %>% filter_min_n_burst(min_n = 3) %>% steps_by_burst()))
 
 blu_track_resamp |> select(id, steps) |> unnest(cols = steps) |> 
   ggplot(aes(sl_/1000, fill = factor(id))) + geom_density(alpha = 0.4) + xlab("step length (km)") + theme_bw()
@@ -30,7 +30,7 @@ blu_track_resamp |> select(id, steps) |> unnest(cols = steps) |> summarise(mean_
 
 #swo sharks
 swo_track_resamp <- swo_track %>% nest(data = -"id") %>% mutate(steps = map(data, function(x) 
-    x %>% track_resample(rate = days(7), tolerance = days(1)) %>% filter_min_n_burst(min_n = 3) %>% steps_by_burst()))
+    x %>% track_resample(rate = days(30), tolerance = days(1)) %>% filter_min_n_burst(min_n = 3) %>% steps_by_burst()))
 
 swo_track_resamp |> select(id, steps) |> unnest(cols = steps) |> 
   ggplot(aes(sl_/1000, fill = factor(id))) + geom_density(alpha = 0.4) + xlab("step length (km)") + theme_bw()
@@ -56,7 +56,7 @@ blu_list %>% mutate(sr = lapply(trk, summarize_sampling_rate)) %>%
 blu_pres_abs <- blu_list %>% 
                   mutate(steps = lapply(trk, function(x) { 
                           x %>% 
-                            track_resample(rate = days(7), tolerance = days(1)) %>% 
+                            track_resample(rate = days(30), tolerance = days(1)) %>% 
                             filter_min_n_burst(min_n = 3) %>%
                             steps_by_burst()
                           }), 
@@ -67,7 +67,7 @@ blu_pres_abs <- blu_list %>%
                   select(id, pseudo) %>% 
                   unnest(pseudo)
 
-saveRDS(blu_pres_abs, here("data/loc_data/processed/ssf_pa/blu_pres_abs.rds"))
+saveRDS(blu_pres_abs, here("data/loc_data/processed/ssf_pa/blu_pres_abs_30days.rds"))
 
 #swordfish
  #make tracks
@@ -107,4 +107,4 @@ swo_check <- swo_list %>%
 
 swo_check %>% filter(map_lgl(pseudo, is.null)) %>% pull(id)
 
-saveRDS(swo_pres_abs, here("data/loc_data/processed/ssf_pa/swo_pres_abs.rds"))
+saveRDS(swo_pres_abs, here("data/loc_data/processed/ssf_pa/swo_pres_abs_30days.rds"))
