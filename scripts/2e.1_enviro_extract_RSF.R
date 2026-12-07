@@ -55,7 +55,7 @@ for (i in 1:nrow(depth_var_vect_all)){
 }
 
 #TEMPORARY DELETE WHEN DONE WITH NPPV
-alb_temp <- readRDS(here("data/loc_enviro/RSF/alb_agi_blocks.rds")) %>% ungroup() %>% select(-c("geometry.1", "nppv_0m", "nppv_0m.1"))
+alb_temp <- readRDS(here("data/loc_enviro/RSF/alb_agi_blocks.rds")) %>% ungroup() 
 alb_nppv <- alb %>% select(nppv_0m) %>% st_drop_geometry()
 alb_new <- cbind(alb_temp, alb_nppv) %>% ungroup() 
 saveRDS(alb_new, here("data/loc_enviro/RSF/alb_agi_blocks.rds"))

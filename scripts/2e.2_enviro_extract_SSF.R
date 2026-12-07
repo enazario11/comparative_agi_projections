@@ -10,7 +10,7 @@ source("functions/enviro_extract_ssf.R")
 #load location data (presence and absence, 10:1 ratio of PA to presence). Filter any last locations outside of study domain.
 #filter out locations after October 22, 2024 because the physics data are not available after that date...
 #removed the start coordinates (x1 and y1) and start time (t1). Primarily cared about where they ended up in each 7 day block.
-blu <- readRDS("data/loc_data/processed/ssf_pa/blu_pres_abs.rds") %>% 
+blu <- readRDS("data/loc_data/processed/ssf_pa/blu_pres_abs_30days.rds") %>% 
   select(-c(x1_, y1_, t1_)) %>% 
   filter(t2_ <= as.Date("2024-10-22")) %>% 
   st_as_sf(coords = c("x2_", "y2_"), crs = 5070) %>%
@@ -21,7 +21,7 @@ blu <- readRDS("data/loc_data/processed/ssf_pa/blu_pres_abs.rds") %>%
          nearest_yw = format(nearest_yw_start, "%G-%V")) %>%
   select(-c(case_, nearest_yw_start))
 
-swo <- readRDS("data/loc_data/processed/ssf_pa/swo_pres_abs.rds") %>% 
+swo <- readRDS("data/loc_data/processed/ssf_pa/swo_pres_abs_30days.rds") %>% 
   select(-c(x1_, y1_, t1_)) %>% 
   filter(t2_ <= as.Date("2024-10-22"))  %>% 
   st_as_sf(coords = c("x2_", "y2_"), crs = 5070) %>%
@@ -81,7 +81,7 @@ for (i in 1:nrow(depth_var_vect_all)){
     blu[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
-saveRDS(blu, here("data/loc_enviro/SSF/blu_enviro.rds"))
+saveRDS(blu, here("data/loc_enviro/SSF/blu_enviro_30days.rds"))
 
 #swordfish
   #day
@@ -101,7 +101,7 @@ for (i in 1:nrow(depth_var_vect_all)){
     swo_day[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
-saveRDS(swo_day, here("data/loc_enviro/SSF/swo_day_enviro.rds"))
+saveRDS(swo_day, here("data/loc_enviro/SSF/swo_day_enviro_30days.rds"))
 
   #night
 swo_night <- swo
@@ -120,7 +120,7 @@ for (i in 1:nrow(depth_var_vect_all)){
     swo_night[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
-saveRDS(swo_night, here("data/loc_enviro/SSF/swo_night_enviro.rds"))
+saveRDS(swo_night, here("data/loc_enviro/SSF/swo_night_enviro_30days.rds"))
 
 # add bathymetry and rugosity 
 blu <- readRDS(here("data/loc_enviro/SSF/blu_enviro.rds"))
@@ -137,18 +137,18 @@ blu_bathy_out <- getbathy_par(loc_dat = blu, agg_factor = agg_factor)
 blu[["bathy"]] <- blu_bathy_out[[1]] 
 blu[["rugosity"]] <- blu_bathy_out[[2]] 
 
-saveRDS(blu, here("data/loc_enviro/SSF/blu_enviro_bathy.rds"))
+saveRDS(blu, here("data/loc_enviro/SSF/blu_enviro_bathy_30days.rds"))
 
 #swordfish day
 swo_day_bathy_out <- getbathy_par(loc_dat = swo_day, agg_factor = agg_factor)
 swo_day[["bathy"]] <- swo_day_bathy_out[[1]] 
 swo_day[["rugosity"]] <- swo_day_bathy_out[[2]] 
 
-saveRDS(swo_day, here("data/loc_enviro/SSF/swo_day_enviro_bathy.rds"))
+saveRDS(swo_day, here("data/loc_enviro/SSF/swo_day_enviro_bathy_30days.rds"))
 
 #swordfish night
 swo_night_bathy_out <- getbathy_par(loc_dat = swo_night, agg_factor = agg_factor)
 swo_night[["bathy"]] <- swo_night_bathy_out[[1]] 
 swo_night[["rugosity"]] <- swo_night_bathy_out[[2]] 
 
-saveRDS(swo_night, here("data/loc_enviro/SSF/swo_night_enviro_bathy.rds"))
+saveRDS(swo_night, here("data/loc_enviro/SSF/swo_night_enviro_bathy_30days.rds"))

@@ -28,13 +28,19 @@ saveRDS(swo_day_rsf_agiB, here("data/loc_enviro/RSF/swo_day_agi_blocks.rds"))
 swo_night_rsf_agiB <- agi_blocks(swo_night_rsf, sp = "swo_night")
 saveRDS(swo_night_rsf_agiB, here("data/loc_enviro/RSF/swo_night_agi_blocks.rds"))
 
-
 ### load SSF dat ####
+# 7 day timestep
 blu_ssf <- readRDS(here("data/loc_enviro/SSF/blu_enviro_bathy.rds"))
 swo_day_ssf <- readRDS(here("data/loc_enviro/SSF/swo_day_enviro_bathy.rds"))
 swo_night_ssf <- readRDS(here("data/loc_enviro/SSF/swo_night_enviro_bathy.rds"))
 
+# 30 day timestep
+blu_ssf30 <- readRDS(here("data/loc_enviro/SSF/blu_enviro_bathy_30days.rds"))
+swo_day_ssf30 <- readRDS(here("data/loc_enviro/SSF/swo_day_enviro_bathy_30days.rds"))
+swo_night_ssf30 <- readRDS(here("data/loc_enviro/SSF/swo_night_enviro_bathy_30days.rds"))
+
 #### calculate AGI blocks ####
+#7 days
 blu_ssf_agiB <- agi_blocks(blu_ssf, sp = "blu")
 saveRDS(blu_ssf_agiB, here("data/loc_enviro/SSF/blu_agi_blocks.rds"))
 
@@ -43,3 +49,13 @@ saveRDS(swo_day_ssf_agiB, here("data/loc_enviro/SSF/swo_day_agi_blocks.rds"))
 
 swo_night_ssf_agiB <- agi_blocks(swo_night_ssf, sp = "swo_night")
 saveRDS(swo_night_ssf_agiB, here("data/loc_enviro/SSF/swo_night_agi_blocks.rds"))
+
+#30 days
+blu_ssf_agiB30 <- agi_blocks(blu_ssf30, sp = "blu")
+saveRDS(blu_ssf_agiB30, here("data/loc_enviro/SSF/blu_agi_blocks_30days.rds"))
+
+swo_day_ssf_agiB30 <- agi_blocks(swo_day_ssf30, sp = "swo_day")
+saveRDS(swo_day_ssf_agiB30, here("data/loc_enviro/SSF/swo_day_agi_blocks_30days.rds"))
+
+swo_night_ssf_agiB30 <- agi_blocks(swo_night_ssf30, sp = "swo_night")
+saveRDS(swo_night_ssf_agiB30, here("data/loc_enviro/SSF/swo_night_agi_blocks_30days.rds"))
