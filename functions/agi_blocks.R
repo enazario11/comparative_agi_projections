@@ -201,7 +201,7 @@ agi_blocks_rast <- function(agi_folder, sp){
       max_depth = 1000  #Abascal et al., 2010 ICES Journal of Marine Science. Reported 1136 reaching dives up to. 
     } else if(sp == "swo_night"){
       o2_thresh = 1.47 #ml/L median concentration across all maximum depths. Abecassis et al., 2012, Marine Ecology Progress Series
-      max_depth = 38 #Sepulveda et al., 2018 Fisheries Oceanography. 99% of night depths was > 37.5 m
+      max_depth = 38 #Sepulveda et al., 2018, swordfish PLCA, Fisheries Oceanography. 99% of night depths was above 37.5 m
     }
   
   for (chunk in chunks) {

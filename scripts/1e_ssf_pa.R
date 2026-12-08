@@ -54,7 +54,7 @@ blu_list %>% mutate(sr = lapply(trk, summarize_sampling_rate)) %>%
   #resample and generate random steps -- add safeguards for step and random step generation due to burts with low n causing previous code to fail. Removes 3 IDs with low sample sizes.
 make_steps <- possibly(function(x) {
   x %>%
-    track_resample(rate = days(7), tolerance = days(1)) %>%
+    track_resample(rate = days(30), tolerance = days(1)) %>%
     filter_min_n_burst(min_n = 3) %>%
     steps_by_burst()
 }, otherwise = NULL)
@@ -95,7 +95,7 @@ swo_list %>% mutate(sr = lapply(trk, summarize_sampling_rate)) %>%
   #resample and generate random steps -- add safeguards for step and random step generation due to burts with low n causing previous code to fail. Removes 3 IDs with low sample sizes.
 make_steps <- possibly(function(x) {
   x %>%
-    track_resample(rate = days(7), tolerance = days(1)) %>%
+    track_resample(rate = days(30), tolerance = days(1)) %>%
     filter_min_n_burst(min_n = 3) %>%
     steps_by_burst()
 }, otherwise = NULL)

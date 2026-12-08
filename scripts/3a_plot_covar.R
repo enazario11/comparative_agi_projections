@@ -41,7 +41,9 @@ theme_ms <- function(){
       
       legend.position = "right", 
       legend.text = element_text(size = 16), 
-      legend.title = element_text(size = 18)
+      legend.title = element_text(size = 18), 
+
+      strip.text = element_text(size = 16, color = "white")
     )
 }
 
@@ -71,7 +73,7 @@ ggplot(alb_rsf_long, aes(x = value, fill = loc_type)) +
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #blue sharks
@@ -83,21 +85,21 @@ ggplot(blu_rsf_long, aes(x = value, fill = loc_type)) +
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggplot(blu_ssf_long, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggplot(blu_ssf_long30, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mako sharks
@@ -107,7 +109,7 @@ ggplot(mako_rsf_long, aes(x = value, fill = loc_type)) +
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #swordfish
@@ -120,23 +122,22 @@ ggplot(swo_day_rsf_long, aes(x = value, fill = loc_type)) +
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggplot(swo_day_ssf_long, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggplot(swo_day_ssf_long30, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
 
   #night
 swo_night_rsf_long <- gather(swo_night_rsf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
@@ -147,14 +148,14 @@ ggplot(swo_night_rsf_long, aes(x = value, fill = loc_type)) +
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggplot(swo_night_ssf_long, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
+  theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 ggplot(swo_night_ssf_long30, aes(x = value, fill = loc_type)) + 
@@ -181,7 +182,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -198,7 +199,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -215,7 +216,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -236,7 +237,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -253,7 +254,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -270,7 +271,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -291,7 +292,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -308,7 +309,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -325,7 +326,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -347,7 +348,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -364,7 +365,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -381,7 +382,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -402,7 +403,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 
@@ -419,7 +420,7 @@ ggplot() +
     geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
     scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
     scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1) +
+    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
     theme(axis.text.y = element_blank(), 

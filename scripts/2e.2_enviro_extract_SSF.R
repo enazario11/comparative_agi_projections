@@ -123,9 +123,9 @@ for (i in 1:nrow(depth_var_vect_all)){
 saveRDS(swo_night, here("data/loc_enviro/SSF/swo_night_enviro_30days.rds"))
 
 # add bathymetry and rugosity 
-blu <- readRDS(here("data/loc_enviro/SSF/blu_enviro.rds"))
-swo_day <- readRDS(here("data/loc_enviro/SSF/swo_day_enviro.rds"))
-swo_night <- readRDS(here("data/loc_enviro/SSF/swo_night_enviro.rds"))
+blu <- readRDS(here("data/loc_enviro/SSF/blu_enviro_30days.rds"))
+swo_day <- readRDS(here("data/loc_enviro/SSF/swo_day_enviro_30days.rds"))
+swo_night <- readRDS(here("data/loc_enviro/SSF/swo_night_enviro_30days.rds"))
 
 bathy <- rast(here("data/enviro/bathy/gebco_2026_n55.0_s0.0_w-170.0_e-100.0.nc")) %>% clamp(upper = 0, values = FALSE)
 # writeCDF(bathy, here("data/enviro/bathy/bathy_sub_0m.nc"))
