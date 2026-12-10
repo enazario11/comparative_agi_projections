@@ -15,8 +15,11 @@ getvarGLORYS_par <- function(loc_dat, enviro_folder, depth, col_name){
 
   if(col_name == "AGI"){
     enviro_files <- list.files(here(enviro_folder), full.names = TRUE, pattern = depth)
+  } else if(col_name == "hyp_depth") {
+    enviro_files <- list.files(here(enviro_folder), full.names = TRUE, pattern = "hyp_depth")
   } else {
     enviro_files <- list.files(here(paste0(enviro_folder, col_name)), full.names = TRUE, pattern = depth)
+
   }
   
   doParallel::registerDoParallel(cl)

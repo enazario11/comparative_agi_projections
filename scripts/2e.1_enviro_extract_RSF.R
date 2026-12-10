@@ -20,13 +20,13 @@ depth_vect <- c(0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 150, 
 depth_vect_2d = 0
 
 var_vect = c("AGI", "o2")
-var_vect_2d = c("T", "S", "MLD", "chl", "su", "sustr", "sv", "svstr", "nppv")
+var_vect_2d = c("T", "S", "MLD", "chl", "su", "sustr", "sv", "svstr", "nppv", "hyp_depth")
 
 depth_var_vect = expand.grid(depth = depth_vect, var = var_vect)
 depth_var_vect_2d = expand.grid(depth = depth_vect_2d, var = var_vect_2d)
 
 depth_var_vect_all = rbind(depth_var_vect, depth_var_vect_2d)
-depth_var_vect_all <- depth_var_vect_all %>% filter(var == "nppv") #TEMPORARY DELETE WHEN DONE WITH NPPV
+depth_var_vect_all <- depth_var_vect_all %>% filter(var == "hyp_depth") #TEMPORARY DELETE WHEN DONE WITH NPPV
 
 #parallelize
 cl <- makeCluster(5)
@@ -44,10 +44,12 @@ for (i in 1:nrow(depth_var_vect_all)){
     depth = depth_var_vect_all$depth[i]
     var = depth_var_vect_all$var[i]
 
-    if(var != "AGI"){ 
-      enviro_folder = "data/enviro/merc/regrid/"
+    if (var == "hyp_depth"){
+      enviro_folder = "data/enviro/agi_blocks/alb"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/alb"
+    } else if(var != "AGI"){ 
+      enviro_folder = "data/enviro/merc/regrid/"
     }
 
     enviro_col_out <- getvarGLORYS_par(loc_dat = alb, enviro_folder = enviro_folder, depth = depth, col_name = var)
@@ -56,8 +58,8 @@ for (i in 1:nrow(depth_var_vect_all)){
 
 #TEMPORARY DELETE WHEN DONE WITH NPPV
 alb_temp <- readRDS(here("data/loc_enviro/RSF/alb_agi_blocks.rds")) %>% ungroup() 
-alb_nppv <- alb %>% select(nppv_0m) %>% st_drop_geometry()
-alb_new <- cbind(alb_temp, alb_nppv) %>% ungroup() 
+alb_hyp <- alb %>% select(hyp_depth_0m) %>% st_drop_geometry()
+alb_new <- cbind(alb_temp, alb_hyp) %>% ungroup() 
 saveRDS(alb_new, here("data/loc_enviro/RSF/alb_agi_blocks.rds"))
 #
 
@@ -69,10 +71,12 @@ for (i in 1:nrow(depth_var_vect_all)){
     depth = depth_var_vect_all$depth[i]
     var = depth_var_vect_all$var[i]
 
-    if(var != "AGI"){ 
-      enviro_folder = "data/enviro/merc/regrid/"
+    if (var == "hyp_depth"){
+      enviro_folder = "data/enviro/agi_blocks/blu"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/blu"
+    } else if(var != "AGI"){ 
+      enviro_folder = "data/enviro/merc/regrid/"
     }
 
     enviro_col_out <- getvarGLORYS_par(loc_dat = blu, enviro_folder = enviro_folder, depth = depth, col_name = var)
@@ -81,8 +85,8 @@ for (i in 1:nrow(depth_var_vect_all)){
 
 #TEMPORARY DELETE WHEN DONE WITH NPPV
 blu_temp <- readRDS(here("data/loc_enviro/RSF/blu_agi_blocks.rds")) %>% ungroup() 
-blu_nppv <- blu %>% select(nppv_0m) %>% st_drop_geometry()
-blu_new <- cbind(blu_temp, blu_nppv) %>% ungroup() 
+blu_hyp <- blu %>% select(hyp_depth_0m) %>% st_drop_geometry()
+blu_new <- cbind(blu_temp, blu_hyp) %>% ungroup() 
 saveRDS(blu_new, here("data/loc_enviro/RSF/blu_agi_blocks.rds"))
 #
 
@@ -94,10 +98,12 @@ for (i in 1:nrow(depth_var_vect_all)){
     depth = depth_var_vect_all$depth[i]
     var = depth_var_vect_all$var[i]
 
-    if(var != "AGI"){ 
-      enviro_folder = "data/enviro/merc/regrid/"
+    if (var == "hyp_depth"){
+      enviro_folder = "data/enviro/agi_blocks/mako"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/mako"
+    } else if(var != "AGI"){ 
+      enviro_folder = "data/enviro/merc/regrid/"
     }
 
     enviro_col_out <- getvarGLORYS_par(loc_dat = mako, enviro_folder = enviro_folder, depth = depth, col_name = var)
@@ -106,8 +112,8 @@ for (i in 1:nrow(depth_var_vect_all)){
 
 #TEMPORARY DELETE WHEN DONE WITH NPPV
 mako_temp <- readRDS(here("data/loc_enviro/RSF/mako_agi_blocks.rds")) %>% ungroup() 
-mako_nppv <- mako %>% select(nppv_0m) %>% st_drop_geometry()
-mako_new <- cbind(mako_temp, mako_nppv) %>% ungroup() 
+mako_hyp <- mako %>% select(hyp_depth_0m) %>% st_drop_geometry()
+mako_new <- cbind(mako_temp, mako_hyp) %>% ungroup() 
 saveRDS(mako_new, here("data/loc_enviro/RSF/mako_agi_blocks.rds"))
 #
 
@@ -121,10 +127,12 @@ for (i in 1:nrow(depth_var_vect_all)){
     depth = depth_var_vect_all$depth[i]
     var = depth_var_vect_all$var[i]
 
-    if(var != "AGI"){ 
-      enviro_folder = "data/enviro/merc/regrid/"
+    if (var == "hyp_depth"){
+      enviro_folder = "data/enviro/agi_blocks/swo_day"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/swo_day"
+    } else if(var != "AGI"){ 
+      enviro_folder = "data/enviro/merc/regrid/"
     }
 
     enviro_col_out <- getvarGLORYS_par(loc_dat = swo_day, enviro_folder = enviro_folder, depth = depth, col_name = var)
@@ -133,8 +141,8 @@ for (i in 1:nrow(depth_var_vect_all)){
 
 #TEMPORARY DELETE WHEN DONE WITH NPPV
 swo_day_temp <- readRDS(here("data/loc_enviro/RSF/swo_day_agi_blocks.rds")) %>% ungroup() 
-swo_day_nppv <- swo_day %>% select(nppv_0m) %>% st_drop_geometry()
-swo_day_new <- cbind(swo_day_temp, swo_day_nppv) %>% ungroup() 
+swo_day_hyp <- swo_day %>% select(hyp_depth_0m) %>% st_drop_geometry()
+swo_day_new <- cbind(swo_day_temp, swo_day_hyp) %>% ungroup() 
 saveRDS(swo_day_new, here("data/loc_enviro/RSF/swo_day_agi_blocks.rds"))
 #
 
@@ -147,10 +155,12 @@ for (i in 1:nrow(depth_var_vect_all)){
     depth = depth_var_vect_all$depth[i]
     var = depth_var_vect_all$var[i]
 
-    if(var != "AGI"){ 
-      enviro_folder = "data/enviro/merc/regrid/"
+    if (var == "hyp_depth"){
+      enviro_folder = "data/enviro/agi_blocks/swo_night"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/swo_night"
+    } else if(var != "AGI"){ 
+      enviro_folder = "data/enviro/merc/regrid/"
     }
 
     enviro_col_out <- getvarGLORYS_par(loc_dat = swo_night, enviro_folder = enviro_folder, depth = depth, col_name = var)
@@ -159,8 +169,8 @@ for (i in 1:nrow(depth_var_vect_all)){
 
 #TEMPORARY DELETE WHEN DONE WITH NPPV
 swo_night_temp <- readRDS(here("data/loc_enviro/RSF/swo_night_agi_blocks.rds")) %>% ungroup() 
-swo_night_nppv <- swo_night %>% select(nppv_0m) %>% st_drop_geometry()
-swo_night_new <- cbind(swo_night_temp, swo_night_nppv) %>% ungroup() 
+swo_night_hyp <- swo_night %>% select(hyp_depth_0m) %>% st_drop_geometry()
+swo_night_new <- cbind(swo_night_temp, swo_night_hyp) %>% ungroup() 
 saveRDS(swo_night_new, here("data/loc_enviro/RSF/swo_night_agi_blocks.rds"))
 #
 

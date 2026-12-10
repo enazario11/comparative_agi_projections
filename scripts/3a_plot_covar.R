@@ -4,6 +4,7 @@ library(here)
 library(terra)
 library(sf)
 library(tidyterra)
+library(patchwork)
 source("functions/agi_blocks.R")
 
 theme_ms <- function(){ 
@@ -429,3 +430,147 @@ ggplot() +
 
 #o2 thresh to max
 #didn't include becuase max dive depth at night is fairly shallow (rarely below MLD)
+
+### AGI chunks boxplots ####
+alb_rsf_pres <- alb_rsf %>% 
+  filter(loc_type == "presence") %>%
+  mutate(year_group = cut(
+         year(date),
+         breaks = seq(2002, 2014, by = 3)),
+         sp_name = "albacore")
+
+blu_rsf_pres <- blu_rsf %>% 
+  filter(loc_type == "presence") %>%
+  mutate(year_group = cut(
+         year(date),
+         breaks = seq(2001, 2016, by = 3)), 
+         sp_name = "blue shark")
+
+mako_rsf_pres <- mako_rsf %>% 
+  filter(loc_type == "presence") %>%
+  mutate(year_group = cut(
+         year(date),
+         breaks = seq(2002, 2017, by = 3)), 
+         sp_name = "mako shark")
+
+swo_day_rsf_pres <- swo_day_rsf %>% 
+  filter(loc_type == "presence") %>%
+  mutate(year_group = cut(
+         year(date),
+         breaks = seq(2016, 2025, by = 3)),
+         sp_name = "swordfish - day")
+
+swo_night_rsf_pres <- swo_night_rsf %>% 
+  filter(loc_type == "presence") %>%
+  mutate(year_group = cut(
+         year(date),
+         breaks = seq(2016, 2025, by = 3)),
+         sp_name = "swordfish - night")
+
+all_pres <- rbind(alb_rsf_pres, blu_rsf_pres, mako_rsf_pres, swo_day_rsf_pres, swo_night_rsf_pres)
+all_pres_long <- all_pres %>%
+    pivot_longer(
+      cols = c("AGI_surf_mld", "AGI_mld_thresh", "AGI_thresh_max", "hyp_depth_0m"), 
+      names_to = "AGI_block",           
+      values_to = "AGI_value") 
+
+all_pres_long$AGI_block <- factor(all_pres_long$AGI_block, levels = c("AGI_surf_mld", "AGI_mld_thresh", "AGI_thresh_max", "hyp_depth_0m"))
+
+all_pres_long %>% filter(AGI_block != "hyp_depth_0m") %>%
+  ggplot( aes(AGI_block, AGI_value, fill = year_group, color = year_group)) + 
+    geom_boxplot(alpha = 0.3) +
+    #geom_point(position = "jitter", alpha = 0.7) +
+    scale_fill_viridis_d() +
+    scale_color_viridis_d() +
+    xlab("") + 
+    ylab("AGI") + 
+    facet_wrap(~sp_name) +
+    tidyquant::theme_tq() + 
+    theme(axis.title = element_text(size = 14), 
+          axis.text = element_text(size = 12), 
+          strip.text = element_text(size = 14))
+
+### hypoxic depth boxplots ####
+all_pres_long %>% filter(AGI_block == "hyp_depth_0m") %>%
+  ggplot( aes(AGI_block, AGI_value, fill = year_group, color = year_group)) + 
+    geom_boxplot(alpha = 0.3) +
+    #geom_point(position = "jitter", alpha = 0.7) +
+    scale_fill_viridis_d() +
+    scale_color_viridis_d() +
+    xlab("") + 
+    ylab("Upper layer of species-specific oxygen threshold (m)") + 
+    facet_wrap(~sp_name) +
+    tidyquant::theme_tq() + 
+    theme(axis.title = element_text(size = 14), 
+          axis.text = element_text(size = 12), 
+          strip.text = element_text(size = 14))
+
+### latitude boxplots ####
+all_pres_long %>% filter(AGI_block == "hyp_depth_0m") %>% mutate(lon = st_coordinates(geometry)[, 1]) %>%
+  ggplot(aes(AGI_block, lon, fill = year_group, color = year_group)) + 
+    geom_boxplot(alpha = 0.3) +
+    #geom_point(position = "jitter", alpha = 0.7) +
+    scale_fill_viridis_d() +
+    scale_color_viridis_d() +
+    xlab("") + 
+    ylab("Longitude") + 
+    facet_wrap(~sp_name) +
+    tidyquant::theme_tq() + 
+    theme(axis.title = element_text(size = 14), 
+          axis.text = element_text(size = 12), 
+          strip.text = element_text(size = 14))
+
+### difference plots of diff AGI blocks between first three and last three years ####
+alb_plot_list <- lapply(list(alb_surf_mld_rast, alb_mld_thresh_rast, alb_thresh_max_rast), function(r){
+      
+      yrs <- year(time(r))
+      u_yrs <- sort(unique(yrs))
+
+      first_two_mean <- mean(r[[yrs %in% head(u_yrs, 5)]], na.rm = TRUE)
+      last_two_mean  <- mean(r[[yrs %in% tail(u_yrs, 5)]], na.rm = TRUE)
+
+      diff_r <- first_two_mean - last_two_mean
+
+      p <-  ggplot() +
+              geom_spatraster(data = diff_r) +
+              geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
+              scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
+              scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
+              scale_fill_whitebox_c(palette = "muted", direction = -1, limits = c(-1.5, 1.5)) +
+              labs(fill = "diff AGI") +
+              theme_ms() +
+              theme(axis.text.y = element_blank(), 
+                    axis.title.y = element_blank(), 
+                    axis.text.x = element_text(angle = 45, hjust = 1))
+
+      return(p)
+})
+
+wrap_plots(alb_plot_list)
+
+blu_plot_list <- lapply(list(blu_surf_mld_rast, blu_mld_thresh_rast, blu_thresh_max_rast), function(r){
+      
+      yrs <- year(time(r))
+      u_yrs <- sort(unique(yrs))
+
+      first_two_mean <- mean(r[[yrs %in% head(u_yrs, 5)]], na.rm = TRUE)
+      last_two_mean  <- mean(r[[yrs %in% tail(u_yrs, 5)]], na.rm = TRUE)
+
+      diff_r <- first_two_mean - last_two_mean
+
+      p <-  ggplot() +
+              geom_spatraster(data = diff_r) +
+              geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
+              scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
+              scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
+              scale_fill_whitebox_c(palette = "muted", direction = -1, limits = c(-1.5, 1.5)) +
+              labs(fill = "diff AGI") +
+              theme_ms() +
+              theme(axis.text.y = element_blank(), 
+                    axis.title.y = element_blank(), 
+                    axis.text.x = element_text(angle = 45, hjust = 1))
+
+      return(p)
+})
+
+wrap_plots(blu_plot_list)
