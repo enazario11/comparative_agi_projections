@@ -48,7 +48,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi_blocks/alb"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/alb"
-    } else if(var != "AGI"){ 
+    } else { 
       enviro_folder = "data/enviro/merc/regrid/"
     }
 
@@ -75,7 +75,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi_blocks/blu"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/blu"
-    } else if(var != "AGI"){ 
+    } else { 
       enviro_folder = "data/enviro/merc/regrid/"
     }
 
@@ -102,7 +102,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi_blocks/mako"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/mako"
-    } else if(var != "AGI"){ 
+    } else { 
       enviro_folder = "data/enviro/merc/regrid/"
     }
 
@@ -131,7 +131,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi_blocks/swo_day"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/swo_day"
-    } else if(var != "AGI"){ 
+    } else { 
       enviro_folder = "data/enviro/merc/regrid/"
     }
 
@@ -159,7 +159,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi_blocks/swo_night"
     } else if (var == "AGI") {
       enviro_folder = "data/enviro/agi/swo_night"
-    } else if(var != "AGI"){ 
+    } else { 
       enviro_folder = "data/enviro/merc/regrid/"
     }
 

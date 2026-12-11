@@ -21,7 +21,7 @@ blu_agi <- list(
   LwA = 0.00248, #FishBase New Zealand (closest available, averaged male and female values)
   LwB = 3.384, #FishBase New Zealand (closest available, averaged male and female values)
   Tpref = 20, #Musyl et al., 2011, Fishery Bulletin. Daytime mean temp was 19 and night was 21. Selected 20 as middle.
-  PO2_thresh = 3.5 #ml/L vedor et al., 2021, eLife
+  PO2_thresh = 1.5 #ml/L banez 2019 eScholarship
 )
 
 #mako
@@ -110,6 +110,7 @@ agi_rast <- function(sp_name, sp_list, do_file, temp_file, sal_file) {
 
       #save
       writeCDF(agi, paste0("data/enviro/agi/", sp_name, "/", new_do_filename), overwrite = TRUE)
+
   } else {paste0("ERROR DO: ", do_range, " T: ", temp_range, " S: ", sal_range)}
 
 }
@@ -124,7 +125,7 @@ for (i in 1:length(do_files)) {
 }
 
 #blue 
-for (i in 1:length(do_files)) {
+for (i in 793:length(do_files)) {
   do_file = do_files[i]
   temp_file = temp_files[i]
   sal_file = sal_files[i]
