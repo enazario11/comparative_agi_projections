@@ -18,7 +18,7 @@ agi_blocks <- function(sp_dat, sp){
     o2_thresh = 1.5 #ml/L, threshold of dissolved oxygen concentrations ~1.5 ml/L below which only <2.5% of albacore was caught. Bertrand et al., 2002, Canadian journal of fisheries and aquatic sciences
     max_depth = 1000 #NOAA page cited max depth was 1250 m
   } else if(sp == "blu"){
-    o2_thresh = 3.5 #ml/L vedor et al., 2021, eLife
+    o2_thresh = 1.5 #ml/L banez 2019 eScholarship
     max_depth = 1000 #CDFW fisheries page cites typically caught about 1000 m 
   } else if(sp == "mako"){
     o2_thresh = 2 #ml/L vetter et al., 2008
@@ -191,7 +191,7 @@ agi_blocks_rast <- function(agi_folder, sp){
       o2_thresh = 1.5 #ml/L, threshold of dissolved oxygen concentrations ~1.5 ml/L below which only <2.5% of albacore was caught. Bertrand et al., 2002, Canadian journal of fisheries and aquatic sciences
       max_depth = 1000 #NOAA page cited max depth was 1250 m
     } else if(sp == "blu"){
-      o2_thresh = 3.5 #ml/L vedor et al., 2021, eLife
+      o2_thresh = 1.5 #ml/L banez 2019 eScholarship
       max_depth = 1000 #CDFW fisheries page cites typically caught about 1000 m 
     } else if(sp == "mako"){
       o2_thresh = 2 #ml/L vetter et al., 2008

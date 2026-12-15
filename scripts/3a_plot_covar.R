@@ -78,7 +78,7 @@ ggplot(alb_rsf_long, aes(x = value, fill = loc_type)) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #blue sharks
-blu_rsf_long <- gather(blu_rsf, covar, value, T_0m:nppv_0m) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
+blu_rsf_long <- gather(blu_rsf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 blu_ssf_long <- gather(blu_ssf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 blu_ssf_long30 <- gather(blu_ssf30, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 
@@ -186,9 +186,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mld to o2 thresh
 alb_mld_thresh <- list.files(here("data/enviro/agi_blocks/alb"), pattern = "mld_to", full.names = TRUE)
@@ -203,9 +201,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #o2 thresh to max
 alb_thresh_max <- list.files(here("data/enviro/agi_blocks/alb"), pattern = "thresh_to", full.names = TRUE)
@@ -220,9 +216,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #blue sharks
 blu_agi <- list.files(here("data/enviro/agi/blu"), full.names = TRUE)
@@ -241,9 +235,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mld to o2 thresh
 blu_mld_thresh <- list.files(here("data/enviro/agi_blocks/blu"), pattern = "mld_to", full.names = TRUE)
@@ -258,9 +250,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #o2 thresh to max
 blu_thresh_max <- list.files(here("data/enviro/agi_blocks/blu"), pattern = "thresh_to", full.names = TRUE)
@@ -275,9 +265,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mako sharks
 mako_agi <- list.files(here("data/enviro/agi/mako"), full.names = TRUE)
@@ -296,9 +284,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mld to o2 thresh
 mako_mld_thresh <- list.files(here("data/enviro/agi_blocks/mako"), pattern = "mld_to", full.names = TRUE)
@@ -313,9 +299,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #o2 thresh to max
 mako_thresh_max <- list.files(here("data/enviro/agi_blocks/mako"), pattern = "thresh_to", full.names = TRUE)
@@ -330,9 +314,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #swordfish
 #day
@@ -352,9 +334,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mld to o2 thresh
 swo_day_mld_thresh <- list.files(here("data/enviro/agi_blocks/swo_day"), pattern = "mld_to", full.names = TRUE)
@@ -369,9 +349,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #o2 thresh to max
 swo_day_thresh_max <- list.files(here("data/enviro/agi_blocks/swo_day"), pattern = "thresh_to", full.names = TRUE)
@@ -386,9 +364,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,4)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #night
 swo_night_agi <- list.files(here("data/enviro/agi/swo_night"), full.names = TRUE)
@@ -407,9 +383,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mld to o2 thresh
 swo_night_mld_thresh <- list.files(here("data/enviro/agi_blocks/swo_night"), pattern = "mld_to", full.names = TRUE)
@@ -424,9 +398,7 @@ ggplot() +
     scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
     labs(fill = "AGI") +
     theme_ms() +
-    theme(axis.text.y = element_blank(), 
-          axis.title.y = element_blank(), 
-          axis.text.x = element_text(angle = 45, hjust = 1))
+    theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #o2 thresh to max
 #didn't include becuase max dive depth at night is fairly shallow (rarely below MLD)
@@ -480,45 +452,83 @@ all_pres_long %>% filter(AGI_block != "hyp_depth_0m") %>%
   ggplot( aes(AGI_block, AGI_value, fill = year_group, color = year_group)) + 
     geom_boxplot(alpha = 0.3) +
     #geom_point(position = "jitter", alpha = 0.7) +
-    scale_fill_viridis_d() +
-    scale_color_viridis_d() +
+    scale_fill_viridis_d(end = 0.8) +
+    scale_color_viridis_d(end = 0.8) +
     xlab("") + 
     ylab("AGI") + 
     facet_wrap(~sp_name) +
     tidyquant::theme_tq() + 
-    theme(axis.title = element_text(size = 14), 
-          axis.text = element_text(size = 12), 
-          strip.text = element_text(size = 14))
+    theme(axis.title = element_text(size = 16), 
+          axis.text = element_text(size = 14), 
+          strip.text = element_text(size = 16))
 
 ### hypoxic depth boxplots ####
 all_pres_long %>% filter(AGI_block == "hyp_depth_0m") %>%
   ggplot( aes(AGI_block, AGI_value, fill = year_group, color = year_group)) + 
     geom_boxplot(alpha = 0.3) +
     #geom_point(position = "jitter", alpha = 0.7) +
-    scale_fill_viridis_d() +
-    scale_color_viridis_d() +
+    scale_fill_viridis_d(end = 0.8) +
+    scale_color_viridis_d(end = 0.8) +
     xlab("") + 
     ylab("Upper layer of species-specific oxygen threshold (m)") + 
     facet_wrap(~sp_name) +
     tidyquant::theme_tq() + 
-    theme(axis.title = element_text(size = 14), 
-          axis.text = element_text(size = 12), 
-          strip.text = element_text(size = 14))
+    theme(axis.title = element_text(size = 16), 
+          axis.text = element_text(size = 14), 
+          strip.text = element_text(size = 16))
 
-### latitude boxplots ####
+### latitude/longitude boxplots ####
+all_pres_long %>% filter(AGI_block == "hyp_depth_0m") %>% mutate(lat = st_coordinates(geometry)[, 2]) %>%
+  ggplot(aes(AGI_block, lat, fill = year_group, color = year_group)) + 
+    geom_boxplot(alpha = 0.3) +
+    #geom_point(position = "jitter", alpha = 0.7) +
+    scale_fill_viridis_d(end = 0.8) +
+    scale_color_viridis_d(end = 0.8) +
+    xlab("") + 
+    ylab("Latitude") + 
+    facet_wrap(~sp_name) +
+    tidyquant::theme_tq() + 
+    theme(axis.title = element_text(size = 16), 
+          axis.text = element_text(size = 14), 
+          strip.text = element_text(size = 16))
+
 all_pres_long %>% filter(AGI_block == "hyp_depth_0m") %>% mutate(lon = st_coordinates(geometry)[, 1]) %>%
   ggplot(aes(AGI_block, lon, fill = year_group, color = year_group)) + 
     geom_boxplot(alpha = 0.3) +
     #geom_point(position = "jitter", alpha = 0.7) +
-    scale_fill_viridis_d() +
-    scale_color_viridis_d() +
+    scale_fill_viridis_d(end = 0.8) +
+    scale_color_viridis_d(end = 0.8) +
     xlab("") + 
     ylab("Longitude") + 
     facet_wrap(~sp_name) +
     tidyquant::theme_tq() + 
-    theme(axis.title = element_text(size = 14), 
-          axis.text = element_text(size = 12), 
-          strip.text = element_text(size = 14))
+    theme(axis.title = element_text(size = 16), 
+          axis.text = element_text(size = 14), 
+          strip.text = element_text(size = 16))
+
+### AGI by latitude boxplots ####
+all_pres_long %>% filter(AGI_block == "AGI_mld_thresh") %>%
+  mutate(lat = st_coordinates(geometry)[,2],
+         lat_group = cut(
+         lat,
+         breaks = seq(0, 60, by = 15))) %>%
+  #filter(lat <= 30) %>%
+  ggplot( aes(lat_group, AGI_value, fill = year_group, color = year_group)) + 
+    geom_boxplot(alpha = 0.3) +
+    #geom_point(position = "jitter", alpha = 0.7) +
+    scale_fill_viridis_d(end = 0.8) +
+    scale_color_viridis_d(end = 0.8) +
+    xlab("") + 
+    ylab("AGI") + 
+    facet_wrap(~sp_name, scales = "free_x") +
+    tidyquant::theme_tq() + 
+    theme(axis.title = element_text(size = 16), 
+          axis.text = element_text(size = 14), 
+          strip.text = element_text(size = 16), 
+          legend.text = element_text(size = 14), 
+          axis.text.x = element_text(angle = 45, hjust = 1))
+
+
 
 ### difference plots of diff AGI blocks between first three and last three years ####
 alb_plot_list <- lapply(list(alb_surf_mld_rast, alb_mld_thresh_rast, alb_thresh_max_rast), function(r){
@@ -539,16 +549,14 @@ alb_plot_list <- lapply(list(alb_surf_mld_rast, alb_mld_thresh_rast, alb_thresh_
               scale_fill_whitebox_c(palette = "muted", direction = -1, limits = c(-1.5, 1.5)) +
               labs(fill = "diff AGI") +
               theme_ms() +
-              theme(axis.text.y = element_blank(), 
-                    axis.title.y = element_blank(), 
-                    axis.text.x = element_text(angle = 45, hjust = 1))
+              theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
       return(p)
 })
 
 wrap_plots(alb_plot_list)
 
-blu_plot_list <- lapply(list(blu_surf_mld_rast, blu_mld_thresh_rast, blu_thresh_max_rast), function(r){
+mako_plot_list <- lapply(list(mako_surf_mld_rast, mako_mld_thresh_rast, mako_thresh_max_rast), function(r){
       
       yrs <- year(time(r))
       u_yrs <- sort(unique(yrs))
@@ -566,11 +574,10 @@ blu_plot_list <- lapply(list(blu_surf_mld_rast, blu_mld_thresh_rast, blu_thresh_
               scale_fill_whitebox_c(palette = "muted", direction = -1, limits = c(-1.5, 1.5)) +
               labs(fill = "diff AGI") +
               theme_ms() +
-              theme(axis.text.y = element_blank(), 
-                    axis.title.y = element_blank(), 
-                    axis.text.x = element_text(angle = 45, hjust = 1))
+              theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
       return(p)
 })
 
-wrap_plots(blu_plot_list)
+wrap_plots(mako_plot_list)
+

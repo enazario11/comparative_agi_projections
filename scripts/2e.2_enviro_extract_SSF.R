@@ -18,7 +18,8 @@ blu <- readRDS("data/loc_data/processed/ssf_pa/blu_pres_abs_30days.rds") %>%
   rename(date = t2_) %>%
   mutate(loc_type = ifelse(case_ == TRUE, "presence", "absence"), 
          nearest_yw_start = round_date(date, unit = "week", week_start = 4), #week anchored on Thursday to minimize week distance for nearest match when matching raster layers
-         nearest_yw = format(nearest_yw_start, "%G-%V")) %>%
+         nearest_yw = format(nearest_yw_start, "%G-%V"),
+         year_month = format(date, "%Y-%m")) %>%
   select(-c(case_, nearest_yw_start))
 
 swo <- readRDS("data/loc_data/processed/ssf_pa/swo_pres_abs_30days.rds") %>% 
@@ -29,7 +30,8 @@ swo <- readRDS("data/loc_data/processed/ssf_pa/swo_pres_abs_30days.rds") %>%
   rename(date = t2_) %>%
   mutate(loc_type = ifelse(case_ == TRUE, "presence", "absence"), 
          nearest_yw_start = round_date(date, unit = "week", week_start = 4), #week anchored on Thursday to minimize week distance for nearest match when matching raster layers
-         nearest_yw = format(nearest_yw_start, "%G-%V")) %>%
+         nearest_yw = format(nearest_yw_start, "%G-%V"),
+         year_month = format(date, "%Y-%m")) %>%
   select(-c(case_, nearest_yw_start))
 
 #confirm there are no grid cell repeats for each year-week location
@@ -37,8 +39,14 @@ swo <- readRDS("data/loc_data/processed/ssf_pa/swo_pres_abs_30days.rds") %>%
 check_blu <- data.frame(x = blu$geometry[, 1], y = blu$geometry[, 2], iso_yw = blu$nearest_yw)
 any(duplicated(check_blu))
 
+check_blu <- data.frame(x = blu$geometry[, 1], y = blu$geometry[, 2], iso_yw = blu$year_month)
+any(duplicated(check_blu))
+
 #swordfish
 check_swo <- data.frame(x = swo$geometry[, 1], y = swo$geometry[, 2], iso_yw = swo$nearest_yw)
+any(duplicated(check_swo))
+
+check_swo <- data.frame(x = swo$geometry[, 1], y = swo$geometry[, 2], iso_yw = swo$year_month)
 any(duplicated(check_swo))
 
 #create vector of all varaible depth combinations
@@ -77,7 +85,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi/blu"
     }
 
-    enviro_col_out <- getvarGLORYS_par_ssf(loc_dat = blu, enviro_folder = enviro_folder, depth = depth, col_name = var)
+    enviro_col_out <- getvarGLORYS_par_ssf(loc_dat = blu, enviro_folder = enviro_folder, depth = depth, col_name = var, step_size = 30)
     blu[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
@@ -97,7 +105,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi/swo_day"
     }
 
-    enviro_col_out <- getvarGLORYS_par_ssf(loc_dat = swo_day, enviro_folder = enviro_folder, depth = depth, col_name = var)
+    enviro_col_out <- getvarGLORYS_par_ssf(loc_dat = swo_day, enviro_folder = enviro_folder, depth = depth, col_name = var, step_size = 30)
     swo_day[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
@@ -116,7 +124,7 @@ for (i in 1:nrow(depth_var_vect_all)){
       enviro_folder = "data/enviro/agi/swo_night"
     }
 
-    enviro_col_out <- getvarGLORYS_par_ssf(loc_dat = swo_night, enviro_folder = enviro_folder, depth = depth, col_name = var)
+    enviro_col_out <- getvarGLORYS_par_ssf(loc_dat = swo_night, enviro_folder = enviro_folder, depth = depth, col_name = var, step_size = 30)
     swo_night[[paste0(var,"_", depth,"m")]] <- enviro_col_out[[1]] 
 }
 
