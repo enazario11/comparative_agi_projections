@@ -49,26 +49,67 @@ theme_ms <- function(){
 }
 
 #### load RSF data with AGI blocks. Remove unblocked AGI and o2 layers ####
-alb_rsf <- readRDS(here("data/loc_enviro/RSF/alb_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
-blu_rsf <- readRDS(here("data/loc_enviro/RSF/blu_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
-mako_rsf <- readRDS(here("data/loc_enviro/RSF/mako_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
-swo_day_rsf <- readRDS(here("data/loc_enviro/RSF/swo_day_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
-swo_night_rsf <- readRDS(here("data/loc_enviro/RSF/swo_night_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2")))
+alb_rsf <- readRDS(here("data/loc_enviro/RSF/final_derived/alb_enviro.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
+blu_rsf <- readRDS(here("data/loc_enviro/RSF/final_derived/blu_enviro.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
+mako_rsf <- readRDS(here("data/loc_enviro/RSF/final_derived/mako_enviro.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
+swo_rsf <- readRDS(here("data/loc_enviro/RSF/final_derived/swo_enviro.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) 
 
 #### load SSF data with AGI blocks. Remove unblocked AGI and o2 layers ####
 #7 days
 blu_ssf <- readRDS(here("data/loc_enviro/SSF/blu_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
-swo_day_ssf <- readRDS(here("data/loc_enviro/SSF/swo_day_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
-swo_night_ssf <- readRDS(here("data/loc_enviro/SSF/swo_night_agi_blocks.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
+
+#10 days
+blu_ssf10 <- readRDS(here("data/loc_enviro/SSF/blu_agi_blocks_10days.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
+mako_ssf10 <- readRDS(here("data/loc_enviro/SSF/mako_agi_blocks_10days.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
 
 #30 days
 blu_ssf30 <- readRDS(here("data/loc_enviro/SSF/blu_agi_blocks_30days.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
-swo_day_ssf30 <- readRDS(here("data/loc_enviro/SSF/swo_day_agi_blocks_30days.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
-swo_night_ssf30 <- readRDS(here("data/loc_enviro/SSF/swo_night_agi_blocks_30days.rds")) %>% select(c(-matches("AGI_\\d+m$"), -matches("o2"))) %>% ungroup()
+
+#### SSF presence vs potential step scatterplots ####
+#blue sharks
+blu_ssf_wide <- blu_ssf %>% 
+  pivot_wider(names_from = loc_type, values_from = T_0m) %>% 
+  select(c(id, date, presence, absence)) %>% 
+  fill(presence) %>% 
+  drop_na() %>%
+  distinct(id, date, .keep_all = TRUE)
+
+plot(blu_ssf_wide$presence, blu_ssf_wide$absence)
+abline(0, 1, col = "red", lty = 2, lwd = 2)
+
+blu_ssf10_wide <- blu_ssf10 %>% 
+  pivot_wider(names_from = loc_type, values_from = T_0m) %>% 
+  select(c(id, date, presence, absence)) %>% 
+  fill(presence) %>% 
+  drop_na() %>%
+  distinct(id, date, .keep_all = TRUE)
+
+plot(blu_ssf10_wide$presence, blu_ssf10_wide$absence)
+abline(0, 1, col = "red", lty = 2, lwd = 2)
+
+blu_ssf30_wide <- blu_ssf30 %>% 
+  pivot_wider(names_from = loc_type, values_from = T_0m) %>% 
+  select(c(id, date, presence, absence)) %>% 
+  fill(presence) %>% 
+  drop_na()
+
+plot(blu_ssf30_wide$presence, blu_ssf30_wide$absence)
+abline(0, 1, col = "red", lty = 2, lwd = 2)
+
+#mako sharks
+mako_ssf10_wide <- mako_ssf10 %>% 
+  pivot_wider(names_from = loc_type, values_from = T_0m) %>% 
+  select(c(id, date, presence, absence)) %>% 
+  fill(presence) %>% 
+  drop_na() %>%
+  distinct(id, date, .keep_all = TRUE)
+
+plot(mako_ssf10_wide$presence, mako_ssf10_wide$absence)
+abline(0, 1, col = "red", lty = 2, lwd = 2)
 
 #### density plots ####
 #albacore
-alb_rsf_long <- gather(alb_rsf, covar, value, T_0m:nppv_0m) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
+alb_rsf_long <- gather(alb_rsf, covar, value, T_0m:lunar) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 
 ggplot(alb_rsf_long, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
@@ -78,7 +119,7 @@ ggplot(alb_rsf_long, aes(x = value, fill = loc_type)) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #blue sharks
-blu_rsf_long <- gather(blu_rsf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
+blu_rsf_long <- gather(blu_rsf, covar, value, T_0m:lunar) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 blu_ssf_long <- gather(blu_ssf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 blu_ssf_long30 <- gather(blu_ssf30, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 
@@ -104,7 +145,8 @@ ggplot(blu_ssf_long30, aes(x = value, fill = loc_type)) +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #mako sharks
-mako_rsf_long <- gather(mako_rsf, covar, value, T_0m:nppv_0m) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
+mako_rsf_long <- gather(mako_rsf, covar, value, T_0m:lunar) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
+mako_ssf_long <- gather(mako_ssf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 
 ggplot(mako_rsf_long, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
@@ -113,57 +155,21 @@ ggplot(mako_rsf_long, aes(x = value, fill = loc_type)) +
   theme_ms() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
+ggplot(mako_ssf_long, aes(x = value, fill = loc_type)) + 
+  geom_density(alpha = 0.35) + 
+  facet_wrap(~covar, scales = "free") + 
+  scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
+  theme_ms() +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
 #swordfish
-  #day
-swo_day_rsf_long <- gather(swo_day_rsf, covar, value, T_0m:nppv_0m) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
-swo_day_ssf_long <- gather(swo_day_ssf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
-swo_day_ssf_long30 <- gather(swo_day_ssf30, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
+swo_rsf_long <- gather(swo_rsf, covar, value, T_0m:lunar) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
 
-ggplot(swo_day_rsf_long, aes(x = value, fill = loc_type)) + 
+ggplot(swo_rsf_long, aes(x = value, fill = loc_type)) + 
   geom_density(alpha = 0.35) + 
   facet_wrap(~covar, scales = "free") + 
   scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
   theme_ms() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-ggplot(swo_day_ssf_long, aes(x = value, fill = loc_type)) + 
-  geom_density(alpha = 0.35) + 
-  facet_wrap(~covar, scales = "free") + 
-  scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_ms() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-ggplot(swo_day_ssf_long30, aes(x = value, fill = loc_type)) + 
-  geom_density(alpha = 0.35) + 
-  facet_wrap(~covar, scales = "free") + 
-  scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_ms() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-  #night
-swo_night_rsf_long <- gather(swo_night_rsf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
-swo_night_ssf_long <- gather(swo_night_ssf, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
-swo_night_ssf_long30 <- gather(swo_night_ssf30, covar, value, T_0m:AGI_thresh_max) %>% mutate(loc_type = relevel(as.factor(loc_type), ref = "presence"))
-
-ggplot(swo_night_rsf_long, aes(x = value, fill = loc_type)) + 
-  geom_density(alpha = 0.35) + 
-  facet_wrap(~covar, scales = "free") + 
-  scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_ms() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-ggplot(swo_night_ssf_long, aes(x = value, fill = loc_type)) + 
-  geom_density(alpha = 0.35) + 
-  facet_wrap(~covar, scales = "free") + 
-  scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_ms() +
-  theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-ggplot(swo_night_ssf_long30, aes(x = value, fill = loc_type)) + 
-  geom_density(alpha = 0.35) + 
-  facet_wrap(~covar, scales = "free") + 
-  scale_fill_manual(values = c("#ABC9C8", "#0E3F61"))+
-  theme_minimal() +
   theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #### AGI chunk maps ####
@@ -317,7 +323,6 @@ ggplot() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
 #swordfish
-#day
 swo_day_agi <- list.files(here("data/enviro/agi/swo_day"), full.names = TRUE)
 agi_blocks_rast(swo_day_agi, sp = "swo_day")
 
@@ -366,43 +371,6 @@ ggplot() +
     theme_ms() +
     theme(axis.text.x = element_text(angle = 45, hjust = 1))
 
-#night
-swo_night_agi <- list.files(here("data/enviro/agi/swo_night"), full.names = TRUE)
-agi_blocks_rast(swo_night_agi, sp = "swo_night")
-
-#surface to mld
-swo_night_surf_mld <- list.files(here("data/enviro/agi_blocks/swo_night"), pattern = "surf", full.names = TRUE)
-swo_night_surf_mld_rast <- rast(swo_night_surf_mld)
-swo_night_surf_mld_mean <- mean(swo_night_surf_mld_rast, na.rm = TRUE)
-
-ggplot() +
-    geom_spatraster(data = swo_night_surf_mld_mean) +
-    geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
-    scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
-    scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
-    labs(fill = "AGI") +
-    theme_ms() +
-    theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-#mld to o2 thresh
-swo_night_mld_thresh <- list.files(here("data/enviro/agi_blocks/swo_night"), pattern = "mld_to", full.names = TRUE)
-swo_night_mld_thresh_rast <- rast(swo_night_mld_thresh)
-swo_night_mld_thresh_mean <- mean(swo_night_mld_thresh_rast, na.rm = TRUE)
-
-ggplot() +
-    geom_spatraster(data = swo_night_mld_thresh_mean) +
-    geom_sf(data = land, fill = "grey85", color = "grey85", linewidth = 0.2) +
-    scale_x_continuous(expand =c(0,0),limits = c(-170,-100)) +
-    scale_y_continuous(expand=c(0,0),limits = c(0,55)) +
-    scale_fill_whitebox_c(palette = "deep", direction = -1, limits = c(0,10)) +
-    labs(fill = "AGI") +
-    theme_ms() +
-    theme(axis.text.x = element_text(angle = 45, hjust = 1))
-
-#o2 thresh to max
-#didn't include becuase max dive depth at night is fairly shallow (rarely below MLD)
-
 ### AGI chunks boxplots ####
 alb_rsf_pres <- alb_rsf %>% 
   filter(loc_type == "presence") %>%
@@ -432,14 +400,7 @@ swo_day_rsf_pres <- swo_day_rsf %>%
          breaks = seq(2016, 2025, by = 3)),
          sp_name = "swordfish - day")
 
-swo_night_rsf_pres <- swo_night_rsf %>% 
-  filter(loc_type == "presence") %>%
-  mutate(year_group = cut(
-         year(date),
-         breaks = seq(2016, 2025, by = 3)),
-         sp_name = "swordfish - night")
-
-all_pres <- rbind(alb_rsf_pres, blu_rsf_pres, mako_rsf_pres, swo_day_rsf_pres, swo_night_rsf_pres)
+all_pres <- rbind(alb_rsf_pres, blu_rsf_pres, mako_rsf_pres, swo_day_rsf_pres)
 all_pres_long <- all_pres %>%
     pivot_longer(
       cols = c("AGI_surf_mld", "AGI_mld_thresh", "AGI_thresh_max", "hyp_depth_0m"), 
